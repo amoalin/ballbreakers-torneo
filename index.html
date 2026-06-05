@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ballbreakers | Torneo de Voleibol</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <img class="brand-mark" src="assets/ballbreakers-logo.jpeg" alt="Escudo Ballbreakers Club de Voleibol" />
+        <div>
+          <p>Club de voleibol</p>
+          <h1>Ballbreakers Torneo</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div id="syncStatus" class="sync-status">Modo local</div>
+        <button id="printBtn" class="icon-button" title="Imprimir resumen" aria-label="Imprimir resumen">
+          <span aria-hidden="true">P</span>
+        </button>
+        <button id="resetBtn" class="ghost-button">Reiniciar</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="control-panel" aria-label="Configuracion del torneo">
+        <div class="court-visual" aria-hidden="true">
+          <img src="assets/ballbreakers-logo.jpeg" alt="" />
+          <div class="court-line court-net"></div>
+          <div class="court-line court-left"></div>
+          <div class="court-line court-right"></div>
+        </div>
+
+        <div class="section-heading">
+          <h2>Configuracion</h2>
+          <p>Arma equipos, sortea grupos y genera partidos a un set.</p>
+        </div>
+
+        <form id="teamForm" class="team-form">
+          <label>
+            Nombre del equipo
+            <input id="teamName" type="text" placeholder="Ej. Panteras" autocomplete="off" required />
+          </label>
+          <label>
+            Capitan o nota
+            <input id="teamNote" type="text" placeholder="Opcional" autocomplete="off" />
+          </label>
+          <button type="submit">Agregar</button>
+        </form>
+
+        <div class="settings-grid">
+          <label>
+            Grupos
+            <input id="groupCount" type="number" min="1" max="8" value="2" />
+          </label>
+          <div class="format-pill">
+            <span>Formato</span>
+            <strong>Un solo set</strong>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="drawBtn" type="button">Sortear grupos</button>
+          <button id="scheduleBtn" type="button" class="secondary-button">Crear partidos</button>
+        </div>
+
+        <div class="team-list-wrap">
+          <div class="mini-heading">
+            <h3>Equipos</h3>
+            <span id="teamCount">0</span>
+          </div>
+          <ul id="teamList" class="team-list"></ul>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <nav class="tabs" aria-label="Vistas del torneo">
+          <button class="tab active" data-tab="groups">Grupos</button>
+          <button class="tab" data-tab="matches">Partidos</button>
+          <button class="tab" data-tab="standings">Tabla</button>
+          <button class="tab" data-tab="finals">Finales</button>
+        </nav>
+
+        <section id="groupsView" class="view active-view" aria-label="Grupos sorteados">
+          <div class="section-heading inline">
+            <h2>Grupos</h2>
+            <p id="drawStatus">Agrega equipos y presiona sortear.</p>
+          </div>
+          <div id="groupsGrid" class="groups-grid empty-state"></div>
+        </section>
+
+        <section id="matchesView" class="view" aria-label="Partidos y marcadores">
+          <div class="section-heading inline">
+            <h2>Partidos</h2>
+            <p>Registra el marcador del set; la tabla se actualiza sola.</p>
+          </div>
+          <div id="matchList" class="match-list empty-state"></div>
+        </section>
+
+        <section id="standingsView" class="view" aria-label="Tabla de posiciones">
+          <div class="section-heading inline">
+            <h2>Tabla de posiciones</h2>
+            <p>Ordenada por puntos, partidos ganados, sets y puntos a favor.</p>
+          </div>
+          <div id="standingsGrid" class="standings-grid empty-state"></div>
+        </section>
+
+        <section id="finalsView" class="view" aria-label="Fase final">
+          <div class="section-heading inline">
+            <h2>Fase final</h2>
+            <p id="finalsStatus">Se genera al completar todos los partidos de grupos.</p>
+          </div>
+          <div id="finalsList" class="finals-list empty-state"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="setRowTemplate">
+      <div class="set-row">
+        <span class="set-label">Set</span>
+        <input class="home-score" type="number" min="0" max="99" inputmode="numeric" aria-label="Puntos local" />
+        <span>-</span>
+        <input class="away-score" type="number" min="0" max="99" inputmode="numeric" aria-label="Puntos visitante" />
+      </div>
+    </template>
+
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
